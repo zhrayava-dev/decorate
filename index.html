@@ -217,7 +217,7 @@
   <!-- Top HUD Bar -->
   <header id="hud-top" class="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none opacity-0 transition-opacity duration-300">
     <!-- Left: Level Switcher + Progress Badge -->
-    <div class="glass-panel rounded-full px-2 py-1.5 flex items-center gap-1.5 pointer-events-auto overflow-x-auto no-scrollbar max-w-[50vw]">
+    <div class="glass-panel rounded-full px-2 py-1.5 flex items-center gap-1.5 pointer-events-auto overflow-x-auto no-scrollbar max-w-[46vw]">
       <div id="level-bar" class="flex items-center gap-1"></div>
       <div class="h-4 w-px bg-[#2d2a26]/12 mx-0.5 shrink-0"></div>
       <div id="progress-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#2d2a26]/5 text-[#2d2a26] whitespace-nowrap shrink-0">
@@ -225,8 +225,22 @@
       </div>
     </div>
 
-    <!-- Right: Floor Toggle (Lv 4) + Wall/Floor Pickers + Reset + Foto -->
-    <div class="glass-panel rounded-full px-2.5 py-1.5 flex items-center gap-2 pointer-events-auto shrink-0 overflow-x-auto no-scrollbar max-w-[48vw]">
+    <!-- Right: Save/Edit + Floor Toggle (Lv 4) + Wall/Floor Pickers + Reset + Foto -->
+    <div class="glass-panel rounded-full px-2.5 py-1.5 flex items-center gap-1.5 pointer-events-auto shrink-0 overflow-x-auto no-scrollbar max-w-[52vw]">
+      <button id="btn-save" class="btn-min text-[11px] px-2.5 py-1" title="Simpan & Kunci Dekorasi">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+        </svg>
+        <span class="hidden sm:inline">Save</span>
+      </button>
+
+      <button id="btn-edit" class="btn-min active text-[11px] px-2.5 py-1 pr-2 border-r border-[#2d2a26]/12" title="Mode Edit Dekorasi">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125" />
+        </svg>
+        <span class="hidden sm:inline">Edit</span>
+      </button>
+
       <div id="floor-toggle" class="hidden items-center gap-1 pr-2 border-r border-[#2d2a26]/12">
         <button class="btn-min text-[11px] px-2.5 py-1" data-floor="1">Lt. 1</button>
         <button class="btn-min text-[11px] px-2.5 py-1" data-floor="2">Lt. 2</button>
@@ -329,10 +343,10 @@
     // 1. LEVELS, WALL & FLOOR COLORS, 18-COLOR MATTE PALETTE, 10 CATEGORIES
     // =========================================================================
     const LEVELS = [
-      { id: 1, name: 'Kamar Kecil', short: 'Lv.1', w: 5, d: 5, h: 3.0, target: 5, floors: 1, cam: [6.8, 5.8, 7.2] },
-      { id: 2, name: 'Studio Nyaman', short: 'Lv.2', w: 7, d: 6, h: 3.1, target: 8, floors: 1, cam: [8.4, 6.8, 8.8] },
-      { id: 3, name: 'Rumah 1 Tingkat', short: 'Lv.3', w: 10, d: 8, h: 3.2, target: 12, floors: 1, cam: [10.6, 8.4, 11.2] },
-      { id: 4, name: 'Rumah 2 Tingkat', short: 'Lv.4', w: 10, d: 8, h: 3.1, target: 16, floors: 2, cam: [12.4, 10.6, 13.4] }
+      { id: 1, name: 'Kamar Kecil', short: 'Lv.1', w: 6.4, d: 6.4, h: 3.0, target: 5, floors: 1, cam: [8.0, 6.6, 8.4] },
+      { id: 2, name: 'Studio Nyaman', short: 'Lv.2', w: 8.8, d: 7.6, h: 3.1, target: 8, floors: 1, cam: [10.0, 7.8, 10.4] },
+      { id: 3, name: 'Rumah 1 Tingkat', short: 'Lv.3', w: 12.2, d: 9.8, h: 3.2, target: 12, floors: 1, cam: [12.8, 9.8, 13.4] },
+      { id: 4, name: 'Rumah 2 Tingkat', short: 'Lv.4', w: 12.2, d: 9.8, h: 3.1, target: 16, floors: 2, cam: [14.6, 12.0, 15.6] }
     ];
 
     const WALL_COLORS = [
@@ -378,9 +392,9 @@
 
     const CATEGORIES = [
       { id: 'kasur', name: 'Kasur' },
-      { id: 'meja', name: 'Meja' },
+      { id: 'meja', name: 'Meja & Kabinet TV' },
       { id: 'kursi', name: 'Kursi' },
-      { id: 'lemari', name: 'Lemari' },
+      { id: 'lemari', name: 'Lemari & Rak' },
       { id: 'elektronik', name: 'Elektronik' },
       { id: 'dapur', name: 'Dapur & Sekat' },
       { id: 'kamar_mandi', name: 'Kamar Mandi & Sekat' },
@@ -389,112 +403,131 @@
       { id: 'tanaman', name: 'Tanaman' }
     ];
 
+    // Level 1 memuat katalog awal + meja panjang pendek + kabinet tv; naik level menambah pilihan baru
     const CATALOG = [
       // 1. Kasur
-      { id: 'bed_single', cat: 'kasur', name: 'Single Bed', color: '#5d7b93' },
-      { id: 'bed_queen', cat: 'kasur', name: 'Queen Bed', color: '#b85d43' },
-      { id: 'bed_bunk', cat: 'kasur', name: 'Loft / Bunk Bed', color: '#755644' },
-      { id: 'bed_daybed', cat: 'kasur', name: 'Daybed', color: '#c29a3e' },
-      { id: 'bed_floor', cat: 'kasur', name: 'Floor Futon', color: '#34495e' },
+      { id: 'bed_single', cat: 'kasur', name: 'Single Bed', color: '#5d7b93', minLevel: 1 },
+      { id: 'bed_queen', cat: 'kasur', name: 'Queen Bed', color: '#b85d43', minLevel: 1 },
+      { id: 'bed_bunk', cat: 'kasur', name: 'Loft / Bunk Bed', color: '#755644', minLevel: 1 },
+      { id: 'bed_daybed', cat: 'kasur', name: 'Daybed', color: '#c29a3e', minLevel: 1 },
+      { id: 'bed_floor', cat: 'kasur', name: 'Floor Futon', color: '#34495e', minLevel: 1 },
+      { id: 'bed_king', cat: 'kasur', name: 'King Bed', color: '#6f8772', minLevel: 2 },
+      { id: 'bed_trundle', cat: 'kasur', name: 'Trundle Bed', color: '#a9744f', minLevel: 3 },
 
-      // 2. Meja
-      { id: 'meja_belajar', cat: 'meja', name: 'Meja Belajar Minimalis', color: '#755644', support: true },
-      { id: 'meja_belajar_laci', cat: 'meja', name: 'Meja Belajar Laci', color: '#5d7b93', support: true },
-      { id: 'meja_komputer_l', cat: 'meja', name: 'Meja Komputer L-Shape', color: '#383532', support: true },
-      { id: 'meja_makan_bundar', cat: 'meja', name: 'Meja Makan Bundar', color: '#a9744f', support: true },
-      { id: 'meja_kopi_oval', cat: 'meja', name: 'Meja Kopi Oval', color: '#4b3629', support: true },
-      { id: 'nakas', cat: 'meja', name: 'Nakas', color: '#b67a37', support: true },
-      { id: 'meja_konsol', cat: 'meja', name: 'Meja Konsol', color: '#5c6773', support: true },
+      // 2. Meja & Kabinet TV
+      { id: 'meja_belajar', cat: 'meja', name: 'Meja Belajar Minimalis', color: '#755644', support: true, minLevel: 1 },
+      { id: 'meja_belajar_laci', cat: 'meja', name: 'Meja Belajar Laci', color: '#5d7b93', support: true, minLevel: 1 },
+      { id: 'meja_komputer_l', cat: 'meja', name: 'Meja Komputer L-Shape', color: '#383532', support: true, minLevel: 1 },
+      { id: 'meja_makan_bundar', cat: 'meja', name: 'Meja Makan Bundar', color: '#a9744f', support: true, minLevel: 1 },
+      { id: 'meja_kopi_oval', cat: 'meja', name: 'Meja Kopi Oval', color: '#4b3629', support: true, minLevel: 1 },
+      { id: 'meja_panjang_pendek', cat: 'meja', name: 'Meja Panjang Pendek', color: '#a9744f', support: true, minLevel: 1 },
+      { id: 'nakas', cat: 'meja', name: 'Nakas', color: '#b67a37', support: true, minLevel: 1 },
+      { id: 'meja_konsol', cat: 'meja', name: 'Meja Konsol', color: '#5c6773', support: true, minLevel: 1 },
+      { id: 'kabinet_tv_min', cat: 'meja', name: 'Kabinet TV Minimalis', color: '#4b3629', support: true, minLevel: 1 },
+      { id: 'meja_tv_laci', cat: 'meja', name: 'Meja TV Laci', color: '#755644', support: true, minLevel: 3 },
+      { id: 'credenza_tv', cat: 'meja', name: 'Credenza Panjang TV', color: '#3b5949', support: true, minLevel: 4 },
 
       // 3. Kursi
-      { id: 'kursi_belajar', cat: 'kursi', name: 'Kursi Belajar Ergonomis', color: '#5d7b93' },
-      { id: 'kursi_putar', cat: 'kursi', name: 'Kursi Putar', color: '#383532' },
-      { id: 'kursi_bar', cat: 'kursi', name: 'Kursi Bar', color: '#4b3629' },
-      { id: 'bench_kayu', cat: 'kursi', name: 'Bench Kayu', color: '#755644' },
-      { id: 'ottoman', cat: 'kursi', name: 'Ottoman', color: '#7a5468' },
-      { id: 'armchair', cat: 'kursi', name: 'Armchair', color: '#c29a3e' },
-      { id: 'sofa_2', cat: 'kursi', name: 'Sofa 2-Seater', color: '#6f8772' },
-      { id: 'sofa_3', cat: 'kursi', name: 'Sofa 3-Seater', color: '#3b5949' },
+      { id: 'kursi_belajar', cat: 'kursi', name: 'Kursi Belajar Ergonomis', color: '#5d7b93', minLevel: 1 },
+      { id: 'kursi_putar', cat: 'kursi', name: 'Kursi Putar', color: '#383532', minLevel: 1 },
+      { id: 'kursi_bar', cat: 'kursi', name: 'Kursi Bar', color: '#4b3629', minLevel: 1 },
+      { id: 'bench_kayu', cat: 'kursi', name: 'Bench Kayu', color: '#755644', minLevel: 1 },
+      { id: 'ottoman', cat: 'kursi', name: 'Ottoman', color: '#7a5468', minLevel: 1 },
+      { id: 'armchair', cat: 'kursi', name: 'Armchair', color: '#c29a3e', minLevel: 1 },
+      { id: 'sofa_2', cat: 'kursi', name: 'Sofa 2-Seater', color: '#6f8772', minLevel: 1 },
+      { id: 'sofa_3', cat: 'kursi', name: 'Sofa 3-Seater', color: '#3b5949', minLevel: 1 },
+      { id: 'beanbag', cat: 'kursi', name: 'Beanbag Santai', color: '#c48a8e', minLevel: 2 },
+      { id: 'kursi_santai', cat: 'kursi', name: 'Lounge Chair Kayu', color: '#a9744f', minLevel: 3 },
 
-      // 4. Lemari
-      { id: 'lemari_2p', cat: 'lemari', name: 'Lemari 2 Pintu', color: '#4b3629' },
-      { id: 'lemari_3p', cat: 'lemari', name: 'Lemari 3 Pintu', color: '#755644' },
-      { id: 'lemari_geser', cat: 'lemari', name: 'Lemari Pintu Geser', color: '#5c6773' },
-      { id: 'lemari_sudut', cat: 'lemari', name: 'Lemari Sudut', color: '#3b5949' },
-      { id: 'lemari_kaca', cat: 'lemari', name: 'Lemari Display Kaca', color: '#383532' },
-      { id: 'tallboy', cat: 'lemari', name: 'Tallboy', color: '#b85d43', support: true },
-      { id: 'kabinet_gantung', cat: 'lemari', name: 'Kabinet Gantung', color: '#6f8772', wall: true, wallY: 1.75, support: true },
-      { id: 'rak_buku', cat: 'lemari', name: 'Rak Buku Terbuka', color: '#6b7448', support: true },
+      // 4. Lemari & Rak
+      { id: 'lemari_2p', cat: 'lemari', name: 'Lemari 2 Pintu', color: '#4b3629', minLevel: 1 },
+      { id: 'lemari_3p', cat: 'lemari', name: 'Lemari 3 Pintu', color: '#755644', minLevel: 1 },
+      { id: 'lemari_geser', cat: 'lemari', name: 'Lemari Pintu Geser', color: '#5c6773', minLevel: 1 },
+      { id: 'lemari_sudut', cat: 'lemari', name: 'Lemari Sudut', color: '#3b5949', minLevel: 1 },
+      { id: 'lemari_kaca', cat: 'lemari', name: 'Lemari Display Kaca', color: '#383532', minLevel: 1 },
+      { id: 'tallboy', cat: 'lemari', name: 'Tallboy', color: '#b85d43', support: true, minLevel: 1 },
+      { id: 'kabinet_gantung', cat: 'lemari', name: 'Kabinet Gantung', color: '#6f8772', wall: true, wallY: 1.75, support: true, minLevel: 1 },
+      { id: 'rak_buku', cat: 'lemari', name: 'Rak Buku Terbuka', color: '#6b7448', support: true, minLevel: 1 },
+      { id: 'rak_sepatu', cat: 'lemari', name: 'Rak Sepatu Minimalis', color: '#a9744f', support: true, minLevel: 2 },
+      { id: 'rak_tangga', cat: 'lemari', name: 'Rak Display Tangga', color: '#b67a37', support: true, minLevel: 3 },
 
       // 5. Elektronik
-      { id: 'kipas_berdiri', cat: 'elektronik', name: 'Kipas Angin Berdiri', color: '#5c6773' },
-      { id: 'ac_dinding', cat: 'elektronik', name: 'AC Dinding', color: '#7c7670', wall: true, wallY: 2.38 },
-      { id: 'pc_desktop', cat: 'elektronik', name: 'PC Desktop Lengkap', color: '#383532', tabletop: true },
-      { id: 'laptop', cat: 'elektronik', name: 'Laptop', color: '#5c6773', tabletop: true },
-      { id: 'tv_datar', cat: 'elektronik', name: 'TV Layar Datar', color: '#383532', tabletop: true },
-      { id: 'speaker', cat: 'elektronik', name: 'Speaker Bluetooth', color: '#4b3629', tabletop: true },
-      { id: 'air_purifier', cat: 'elektronik', name: 'Air Purifier', color: '#7c7670' },
-      { id: 'kulkas_2p', cat: 'elektronik', name: 'Kulkas 2 Pintu', color: '#5c6773' },
-      { id: 'microwave', cat: 'elektronik', name: 'Microwave', color: '#383532', tabletop: true },
-      { id: 'coffee_maker', cat: 'elektronik', name: 'Coffee Maker', color: '#34495e', tabletop: true },
-      { id: 'mesin_cuci', cat: 'elektronik', name: 'Mesin Cuci', color: '#5c6773' },
+      { id: 'kipas_berdiri', cat: 'elektronik', name: 'Kipas Angin Berdiri', color: '#5c6773', minLevel: 1 },
+      { id: 'ac_dinding', cat: 'elektronik', name: 'AC Dinding', color: '#7c7670', wall: true, wallY: 2.38, minLevel: 1 },
+      { id: 'pc_desktop', cat: 'elektronik', name: 'PC Desktop Lengkap', color: '#383532', tabletop: true, minLevel: 1 },
+      { id: 'laptop', cat: 'elektronik', name: 'Laptop', color: '#5c6773', tabletop: true, minLevel: 1 },
+      { id: 'tv_datar', cat: 'elektronik', name: 'TV Layar Datar', color: '#383532', tabletop: true, minLevel: 1 },
+      { id: 'speaker', cat: 'elektronik', name: 'Speaker Bluetooth', color: '#4b3629', tabletop: true, minLevel: 1 },
+      { id: 'air_purifier', cat: 'elektronik', name: 'Air Purifier', color: '#7c7670', minLevel: 1 },
+      { id: 'kulkas_2p', cat: 'elektronik', name: 'Kulkas 2 Pintu', color: '#5c6773', minLevel: 1 },
+      { id: 'microwave', cat: 'elektronik', name: 'Microwave', color: '#383532', tabletop: true, minLevel: 1 },
+      { id: 'coffee_maker', cat: 'elektronik', name: 'Coffee Maker', color: '#34495e', tabletop: true, minLevel: 1 },
+      { id: 'mesin_cuci', cat: 'elektronik', name: 'Mesin Cuci', color: '#5c6773', minLevel: 1 },
+      { id: 'soundbar', cat: 'elektronik', name: 'Soundbar TV', color: '#383532', tabletop: true, minLevel: 2 },
 
       // 6. Dapur & Sekat
-      { id: 'kitchen_bawah', cat: 'dapur', name: 'Kitchen Set Bawah', color: '#3b5949', support: true },
-      { id: 'kitchen_atas', cat: 'dapur', name: 'Kabinet Atas', color: '#6f8772', wall: true, wallY: 1.9, support: true },
-      { id: 'island_dapur', cat: 'dapur', name: 'Pulau Dapur / Island', color: '#4b3629', support: true },
-      { id: 'kompor_hood', cat: 'dapur', name: 'Kompor Tanam + Hood', color: '#383532' },
-      { id: 'wastafel_dapur', cat: 'dapur', name: 'Wastafel Dapur', color: '#3d7a78', support: true },
-      { id: 'sekat_halfwall', cat: 'dapur', name: 'Sekat Setengah Dinding', color: '#7c7670', support: true },
-      { id: 'sekat_kisi', cat: 'dapur', name: 'Sekat Kayu Slat Divider', color: '#a9744f' },
+      { id: 'kitchen_bawah', cat: 'dapur', name: 'Kitchen Set Bawah', color: '#3b5949', support: true, minLevel: 1 },
+      { id: 'kitchen_atas', cat: 'dapur', name: 'Kabinet Atas', color: '#6f8772', wall: true, wallY: 1.9, support: true, minLevel: 1 },
+      { id: 'island_dapur', cat: 'dapur', name: 'Pulau Dapur / Island', color: '#4b3629', support: true, minLevel: 1 },
+      { id: 'kompor_hood', cat: 'dapur', name: 'Kompor Tanam + Hood', color: '#383532', minLevel: 1 },
+      { id: 'wastafel_dapur', cat: 'dapur', name: 'Wastafel Dapur', color: '#3d7a78', support: true, minLevel: 1 },
+      { id: 'sekat_halfwall', cat: 'dapur', name: 'Sekat Setengah Dinding', color: '#7c7670', support: true, minLevel: 1 },
+      { id: 'sekat_kisi', cat: 'dapur', name: 'Sekat Kayu Slat Divider', color: '#a9744f', minLevel: 1 },
+      { id: 'rak_bumbu', cat: 'dapur', name: 'Rak Bumbu Dinding', color: '#b67a37', wall: true, wallY: 1.55, support: true, minLevel: 2 },
+      { id: 'pantry_tinggi', cat: 'dapur', name: 'Kabinet Pantry Tinggi', color: '#755644', minLevel: 3 },
 
       // 7. Kamar Mandi & Sekat
-      { id: 'wastafel_km', cat: 'kamar_mandi', name: 'Wastafel Kabinet Modern', color: '#3d7a78', support: true },
-      { id: 'kloset_duduk', cat: 'kamar_mandi', name: 'Kloset Duduk', color: '#7c7670' },
-      { id: 'bathtub', cat: 'kamar_mandi', name: 'Bathtub Freestanding', color: '#5c6773' },
-      { id: 'shower_sekat', cat: 'kamar_mandi', name: 'Shower Rain + Sekat', color: '#5d7b93' },
-      { id: 'rak_handuk', cat: 'kamar_mandi', name: 'Rak Handuk', color: '#383532' },
-      { id: 'sekat_kaca_shower', cat: 'kamar_mandi', name: 'Sekat Kaca Shower', color: '#5d7b93' },
-      { id: 'partisi_lengkung', cat: 'kamar_mandi', name: 'Partisi Lengkung Minimalis', color: '#b85d43' },
+      { id: 'wastafel_km', cat: 'kamar_mandi', name: 'Wastafel Kabinet Modern', color: '#3d7a78', support: true, minLevel: 1 },
+      { id: 'kloset_duduk', cat: 'kamar_mandi', name: 'Kloset Duduk', color: '#7c7670', minLevel: 1 },
+      { id: 'bathtub', cat: 'kamar_mandi', name: 'Bathtub Freestanding', color: '#5c6773', minLevel: 1 },
+      { id: 'shower_sekat', cat: 'kamar_mandi', name: 'Shower Rain + Sekat', color: '#5d7b93', minLevel: 1 },
+      { id: 'rak_handuk', cat: 'kamar_mandi', name: 'Rak Handuk', color: '#383532', minLevel: 1 },
+      { id: 'sekat_kaca_shower', cat: 'kamar_mandi', name: 'Sekat Kaca Shower', color: '#5d7b93', minLevel: 1 },
+      { id: 'partisi_lengkung', cat: 'kamar_mandi', name: 'Partisi Lengkung Minimalis', color: '#b85d43', minLevel: 1 },
+      { id: 'kabin_shower_sudut', cat: 'kamar_mandi', name: 'Kabin Shower Sudut', color: '#3d7a78', minLevel: 2 },
 
       // 8. Cermin & Tirai
-      { id: 'cermin_bulat', cat: 'cermin_tirai', name: 'Cermin Bulat', color: '#b67a37', wall: true, wallY: 1.45 },
-      { id: 'cermin_arch', cat: 'cermin_tirai', name: 'Cermin Arch / Lengkung', color: '#383532', wall: true, wallY: 1.38 },
-      { id: 'cermin_kotak', cat: 'cermin_tirai', name: 'Cermin Kotak Tipis', color: '#4b3629', wall: true, wallY: 1.45 },
-      { id: 'cermin_oval', cat: 'cermin_tirai', name: 'Cermin Oval', color: '#b85d43', wall: true, wallY: 1.45 },
-      { id: 'cermin_wavy', cat: 'cermin_tirai', name: 'Cermin Wavy', color: '#7a5468', wall: true, wallY: 1.45 },
-      { id: 'cermin_lantai', cat: 'cermin_tirai', name: 'Cermin Lantai', color: '#4b3629' },
-      { id: 'tirai_panjang', cat: 'cermin_tirai', name: 'Tirai Gorden Panjang', color: '#6f8772', wall: true, wallY: 1.45 },
-      { id: 'tirai_sheer', cat: 'cermin_tirai', name: 'Tirai Sheer Tipis', color: '#c48a8e', wall: true, wallY: 1.45 },
+      { id: 'cermin_bulat', cat: 'cermin_tirai', name: 'Cermin Bulat', color: '#b67a37', wall: true, wallY: 1.45, minLevel: 1 },
+      { id: 'cermin_arch', cat: 'cermin_tirai', name: 'Cermin Arch / Lengkung', color: '#383532', wall: true, wallY: 1.38, minLevel: 1 },
+      { id: 'cermin_kotak', cat: 'cermin_tirai', name: 'Cermin Kotak Tipis', color: '#4b3629', wall: true, wallY: 1.45, minLevel: 1 },
+      { id: 'cermin_oval', cat: 'cermin_tirai', name: 'Cermin Oval', color: '#b85d43', wall: true, wallY: 1.45, minLevel: 1 },
+      { id: 'cermin_wavy', cat: 'cermin_tirai', name: 'Cermin Wavy', color: '#7a5468', wall: true, wallY: 1.45, minLevel: 1 },
+      { id: 'cermin_lantai', cat: 'cermin_tirai', name: 'Cermin Lantai', color: '#4b3629', minLevel: 1 },
+      { id: 'tirai_panjang', cat: 'cermin_tirai', name: 'Tirai Gorden Panjang', color: '#6f8772', wall: true, wallY: 1.45, windowAttach: true, minLevel: 1 },
+      { id: 'tirai_sheer', cat: 'cermin_tirai', name: 'Tirai Sheer Tipis', color: '#c48a8e', wall: true, wallY: 1.45, windowAttach: true, minLevel: 1 },
+      { id: 'tirai_roman', cat: 'cermin_tirai', name: 'Tirai Roman Blind', color: '#a9744f', wall: true, wallY: 1.55, windowAttach: true, minLevel: 2 },
 
-      // 9. Hiasan
-      { id: 'lampu_meja', cat: 'hiasan', name: 'Lampu Meja', color: '#c29a3e', tabletop: true },
-      { id: 'lampu_lantai', cat: 'hiasan', name: 'Lampu Lantai', color: '#383532' },
-      { id: 'vas_keramik', cat: 'hiasan', name: 'Vas Keramik', color: '#b85d43', tabletop: true },
-      { id: 'lilin', cat: 'hiasan', name: 'Lilin Aromaterapi', color: '#b67a37', tabletop: true },
-      { id: 'buku', cat: 'hiasan', name: 'Tumpukan Buku', color: '#5d7b93', tabletop: true },
-      { id: 'cangkir', cat: 'hiasan', name: 'Cangkir Keramik', color: '#c48a8e', tabletop: true },
-      { id: 'jam_meja', cat: 'hiasan', name: 'Jam Meja', color: '#383532', tabletop: true },
-      { id: 'jam_dinding', cat: 'hiasan', name: 'Jam Dinding', color: '#383532', wall: true, wallY: 1.78 },
-      { id: 'bingkai_foto', cat: 'hiasan', name: 'Bingkai Foto', color: '#4b3629', tabletop: true },
-      { id: 'galeri_foto', cat: 'hiasan', name: 'Galeri Foto Dinding', color: '#4b3629', wall: true, wallY: 1.55 },
-      { id: 'poster_kanvas', cat: 'hiasan', name: 'Poster Kanvas Abstrak', color: '#b85d43', wall: true, wallY: 1.55 },
-      { id: 'patung', cat: 'hiasan', name: 'Patung Minimalis', color: '#7c7670', tabletop: true },
-      { id: 'diffuser', cat: 'hiasan', name: 'Reed Diffuser', color: '#a9744f', tabletop: true },
-      { id: 'rak_ambalan', cat: 'hiasan', name: 'Rak Ambalan Dinding', color: '#a9744f', wall: true, wallY: 1.55, support: true },
-      { id: 'macrame', cat: 'hiasan', name: 'Macrame', color: '#b67a37', wall: true, wallY: 1.55 },
-      { id: 'karpet', cat: 'hiasan', name: 'Karpet', color: '#c48a8e' },
+      // 9. Hiasan (termasuk Karpet)
+      { id: 'lampu_meja', cat: 'hiasan', name: 'Lampu Meja', color: '#c29a3e', tabletop: true, minLevel: 1 },
+      { id: 'lampu_lantai', cat: 'hiasan', name: 'Lampu Lantai', color: '#383532', minLevel: 1 },
+      { id: 'vas_keramik', cat: 'hiasan', name: 'Vas Keramik', color: '#b85d43', tabletop: true, minLevel: 1 },
+      { id: 'lilin', cat: 'hiasan', name: 'Lilin Aromaterapi', color: '#b67a37', tabletop: true, minLevel: 1 },
+      { id: 'buku', cat: 'hiasan', name: 'Tumpukan Buku', color: '#5d7b93', tabletop: true, minLevel: 1 },
+      { id: 'cangkir', cat: 'hiasan', name: 'Cangkir Keramik', color: '#c48a8e', tabletop: true, minLevel: 1 },
+      { id: 'jam_meja', cat: 'hiasan', name: 'Jam Meja', color: '#383532', tabletop: true, minLevel: 1 },
+      { id: 'jam_dinding', cat: 'hiasan', name: 'Jam Dinding', color: '#383532', wall: true, wallY: 1.78, minLevel: 1 },
+      { id: 'bingkai_foto', cat: 'hiasan', name: 'Bingkai Foto', color: '#4b3629', tabletop: true, minLevel: 1 },
+      { id: 'galeri_foto', cat: 'hiasan', name: 'Galeri Foto Dinding', color: '#4b3629', wall: true, wallY: 1.55, minLevel: 1 },
+      { id: 'poster_kanvas', cat: 'hiasan', name: 'Poster Kanvas Abstrak', color: '#b85d43', wall: true, wallY: 1.55, minLevel: 1 },
+      { id: 'patung', cat: 'hiasan', name: 'Patung Minimalis', color: '#7c7670', tabletop: true, minLevel: 1 },
+      { id: 'diffuser', cat: 'hiasan', name: 'Reed Diffuser', color: '#a9744f', tabletop: true, minLevel: 1 },
+      { id: 'rak_ambalan', cat: 'hiasan', name: 'Rak Ambalan Dinding', color: '#a9744f', wall: true, wallY: 1.55, support: true, minLevel: 1 },
+      { id: 'macrame', cat: 'hiasan', name: 'Macrame', color: '#b67a37', wall: true, wallY: 1.55, minLevel: 1 },
+      { id: 'karpet', cat: 'hiasan', name: 'Karpet', color: '#c48a8e', minLevel: 1 },
+      { id: 'karpet_bulat', cat: 'hiasan', name: 'Karpet Bulat Tenun', color: '#6f8772', minLevel: 2 },
+      { id: 'karpet_garis', cat: 'hiasan', name: 'Karpet Geometris', color: '#5d7b93', minLevel: 3 },
 
       // 10. Tanaman
-      { id: 'monstera', cat: 'tanaman', name: 'Monstera', color: '#b85d43' },
-      { id: 'kaktus', cat: 'tanaman', name: 'Kaktus', color: '#b67a37', tabletop: true },
-      { id: 'sukulen', cat: 'tanaman', name: 'Sukulen Mini', color: '#6f8772', tabletop: true },
-      { id: 'bonsai', cat: 'tanaman', name: 'Bonsai', color: '#4b3629', tabletop: true },
-      { id: 'lidah_mertua', cat: 'tanaman', name: 'Lidah Mertua', color: '#383532' },
-      { id: 'lavender', cat: 'tanaman', name: 'Pot Lavender', color: '#7a5468', tabletop: true },
-      { id: 'palem', cat: 'tanaman', name: 'Palem Indoor', color: '#5c6773' },
-      { id: 'tanaman_gantung', cat: 'tanaman', name: 'Tanaman Gantung', color: '#7c7670' },
-      { id: 'trio_pot', cat: 'tanaman', name: 'Trio Pot Terracotta', color: '#9e472a', tabletop: true }
+      { id: 'monstera', cat: 'tanaman', name: 'Monstera', color: '#b85d43', minLevel: 1 },
+      { id: 'kaktus', cat: 'tanaman', name: 'Kaktus', color: '#b67a37', tabletop: true, minLevel: 1 },
+      { id: 'sukulen', cat: 'tanaman', name: 'Sukulen Mini', color: '#6f8772', tabletop: true, minLevel: 1 },
+      { id: 'bonsai', cat: 'tanaman', name: 'Bonsai', color: '#4b3629', tabletop: true, minLevel: 1 },
+      { id: 'lidah_mertua', cat: 'tanaman', name: 'Lidah Mertua', color: '#383532', minLevel: 1 },
+      { id: 'lavender', cat: 'tanaman', name: 'Pot Lavender', color: '#7a5468', tabletop: true, minLevel: 1 },
+      { id: 'palem', cat: 'tanaman', name: 'Palem Indoor', color: '#5c6773', minLevel: 1 },
+      { id: 'tanaman_gantung', cat: 'tanaman', name: 'Tanaman Gantung', color: '#7c7670', minLevel: 1 },
+      { id: 'trio_pot', cat: 'tanaman', name: 'Trio Pot Terracotta', color: '#9e472a', tabletop: true, minLevel: 1 },
+      { id: 'pohon_zaitun', cat: 'tanaman', name: 'Pohon Zaitun Pot', color: '#6b7448', minLevel: 2 }
     ];
 
     const CATALOG_MAP = {};
@@ -506,10 +539,10 @@
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#f4f1ec');
-    scene.fog = new THREE.Fog('#f4f1ec', 26, 58);
+    scene.fog = new THREE.Fog('#f4f1ec', 28, 62);
 
     const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(6.8, 5.8, 7.2);
+    camera.position.set(8.0, 6.6, 8.4);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -525,7 +558,7 @@
     controls.dampingFactor = 0.06;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
     controls.minDistance = 4;
-    controls.maxDistance = 30;
+    controls.maxDistance = 36;
     controls.target.set(0, 1.0, 0);
 
     const hemiLight = new THREE.HemisphereLight('#fffdf9', '#d2c5b4', 0.92);
@@ -536,8 +569,8 @@
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.set(2048, 2048);
     sunLight.shadow.camera.near = 2;
-    sunLight.shadow.camera.far = 42;
-    const sc = 11.5;
+    sunLight.shadow.camera.far = 45;
+    const sc = 13.5;
     sunLight.shadow.camera.left = -sc;
     sunLight.shadow.camera.right = sc;
     sunLight.shadow.camera.top = sc;
@@ -568,10 +601,12 @@
     let currentLevel = 1;
     let activeCategory = 'kasur';
     let activeFloorView = 'all';
+    let isEditMode = true;
     let wallColorHex = WALL_COLORS[0].hex;
     let floorColorHex = FLOOR_COLORS[0].hex;
     let floorMeshes = [];
     let wallMeshes = [];
+    let windowMeshes = [];
     let wallMatRef = null;
     let floorMatRef = null;
     let level2RoomGroup = null;
@@ -642,6 +677,9 @@
       floorMesh.position.set(0, yBase - 0.12, 0);
       floorMesh.receiveShadow = true;
       floorMesh.userData.floorLevel = floorNum;
+      floorMesh.userData.yBase = yBase;
+      floorMesh.userData.w = w;
+      floorMesh.userData.d = d;
       floorMesh.userData.isFloor = true;
       g.add(floorMesh);
       floorMeshes.push(floorMesh);
@@ -651,6 +689,11 @@
       backWall.receiveShadow = true;
       backWall.castShadow = true;
       backWall.userData.isWall = true;
+      backWall.userData.wallSide = 'back';
+      backWall.userData.floorLevel = floorNum;
+      backWall.userData.yBase = yBase;
+      backWall.userData.w = w;
+      backWall.userData.d = d;
       g.add(backWall);
       wallMeshes.push(backWall);
 
@@ -659,6 +702,11 @@
       leftWall.receiveShadow = true;
       leftWall.castShadow = true;
       leftWall.userData.isWall = true;
+      leftWall.userData.wallSide = 'left';
+      leftWall.userData.floorLevel = floorNum;
+      leftWall.userData.yBase = yBase;
+      leftWall.userData.w = w;
+      leftWall.userData.d = d;
       g.add(leftWall);
       wallMeshes.push(leftWall);
 
@@ -670,16 +718,36 @@
       leftTrim.position.set(-w / 2 + 0.02, yBase + 0.075, 0);
       g.add(leftTrim);
 
+      const winX = w * 0.18;
+      const winY = yBase + h * 0.56;
+      const winZ = -d / 2 + 0.025;
+
       const winFrame = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.35, 0.07), matteMat('#c5b8a5'));
-      winFrame.position.set(w * 0.18, yBase + h * 0.56, -d / 2 + 0.025);
+      winFrame.position.set(winX, winY, winZ);
+      winFrame.userData.isWindow = true;
+      winFrame.userData.wallSide = 'back';
+      winFrame.userData.floorLevel = floorNum;
+      winFrame.userData.yBase = yBase;
+      winFrame.userData.w = w;
+      winFrame.userData.d = d;
+      winFrame.userData.winCenter = new THREE.Vector3(winX, winY, -d / 2 + 0.03);
       g.add(winFrame);
+      windowMeshes.push(winFrame);
 
       const winGlass = new THREE.Mesh(
         new THREE.BoxGeometry(1.7, 1.15, 0.08),
         new THREE.MeshStandardMaterial({ color: '#dce7ed', emissive: '#dce7ed', emissiveIntensity: 0.35, roughness: 0.25 })
       );
-      winGlass.position.set(w * 0.18, yBase + h * 0.56, -d / 2 + 0.025);
+      winGlass.position.set(winX, winY, winZ);
+      winGlass.userData.isWindow = true;
+      winGlass.userData.wallSide = 'back';
+      winGlass.userData.floorLevel = floorNum;
+      winGlass.userData.yBase = yBase;
+      winGlass.userData.w = w;
+      winGlass.userData.d = d;
+      winGlass.userData.winCenter = new THREE.Vector3(winX, winY, -d / 2 + 0.03);
       g.add(winGlass);
+      windowMeshes.push(winGlass);
 
       return g;
     }
@@ -688,6 +756,7 @@
       clearGroup(roomGroup);
       floorMeshes = [];
       wallMeshes = [];
+      windowMeshes = [];
       level2RoomGroup = null;
       const cfg = LEVELS[levelId - 1];
 
@@ -774,7 +843,7 @@
     }
 
     // =========================================================================
-    // 5. PROCEDURAL 3D MODELS (ALL 10 CATEGORIES)
+    // 5. PROCEDURAL 3D MODELS (ALL 10 CATEGORIES + NEW ITEMS)
     // =========================================================================
     function mkBox(w, h, d, mat, x, y, z, tintable = false) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -811,15 +880,24 @@
       switch (type) {
         // --- 1. KASUR ---
         case 'bed_single':
-        case 'bed_queen': {
-          const bw = type === 'bed_single' ? 1.05 : 1.68;
-          const bd = 2.0;
+        case 'bed_queen':
+        case 'bed_king': {
+          const bw = type === 'bed_single' ? 1.05 : (type === 'bed_king' ? 1.96 : 1.68);
+          const bd = type === 'bed_king' ? 2.06 : 2.0;
           g.add(mkBox(bw, 0.22, bd, oak, 0, 0.21, 0));
           g.add(mkBox(bw - 0.08, 0.22, bd - 0.08, linen, 0, 0.42, 0));
           g.add(mkBox(bw - 0.04, 0.14, bd * 0.62, tint, 0, 0.50, bd * 0.18, true));
           g.add(mkBox(bw + 0.06, 0.9, 0.1, tint, 0, 0.45, -bd / 2 + 0.04, true));
           g.add(mkBox(bw * 0.36, 0.12, 0.32, linen, type === 'bed_single' ? 0 : -bw * 0.22, 0.6, -bd / 2 + 0.28));
           if (type !== 'bed_single') g.add(mkBox(bw * 0.36, 0.12, 0.32, linen, bw * 0.22, 0.6, -bd / 2 + 0.28));
+          break;
+        }
+        case 'bed_trundle': {
+          g.add(mkBox(1.12, 0.22, 1.96, oak, 0, 0.22, 0));
+          g.add(mkBox(1.04, 0.2, 1.88, linen, 0, 0.42, 0));
+          g.add(mkBox(1.06, 0.12, 1.2, tint, 0, 0.5, 0.3, true));
+          g.add(mkBox(1.02, 0.14, 1.65, tint, 0, 0.12, 0.42, true));
+          g.add(mkBox(0.42, 0.1, 0.3, linen, 0, 0.58, -0.66));
           break;
         }
         case 'bed_bunk': {
@@ -845,7 +923,13 @@
           break;
         }
 
-        // --- 2. MEJA ---
+        // --- 2. MEJA & KABINET TV ---
+        case 'meja_panjang_pendek': {
+          g.add(mkBox(1.76, 0.05, 0.44, tint, 0, 0.34, 0, true));
+          g.add(mkBox(1.62, 0.04, 0.32, oak, 0, 0.14, 0));
+          [[-0.78, -0.16], [0.78, -0.16], [-0.78, 0.16], [0.78, 0.16]].forEach(([x, z]) => g.add(mkBox(0.045, 0.32, 0.045, darkWood, x, 0.16, z)));
+          break;
+        }
         case 'meja_belajar': {
           g.add(mkBox(1.38, 0.06, 0.66, tint, 0, 0.76, 0, true));
           [[-0.6, -0.25], [0.6, -0.25], [-0.6, 0.25], [0.6, 0.25]].forEach(([x, z]) => g.add(mkCyl(0.026, 0.02, 0.74, 8, darkWood, x, 0.37, z)));
@@ -889,6 +973,20 @@
           [[-0.66, -0.15], [0.66, -0.15], [-0.66, 0.15], [0.66, 0.15]].forEach(([x, z]) => g.add(mkCyl(0.024, 0.018, 0.64, 8, darkWood, x, 0.32, z)));
           break;
         }
+        case 'kabinet_tv_min':
+        case 'meja_tv_laci':
+        case 'credenza_tv': {
+          const w = type === 'credenza_tv' ? 2.1 : (type === 'meja_tv_laci' ? 1.75 : 1.55);
+          const h = type === 'credenza_tv' ? 0.54 : 0.44;
+          const d = 0.44;
+          g.add(mkBox(w, h, d, tint, 0, h / 2 + 0.12, 0, true));
+          g.add(mkBox(w + 0.04, 0.035, d + 0.03, oak, 0, h + 0.135, 0));
+          if (type === 'meja_tv_laci' || type === 'credenza_tv') {
+            [-w * 0.24, w * 0.24].forEach(x => g.add(mkBox(w * 0.38, 0.02, 0.02, metal, x, h * 0.55 + 0.12, d / 2 + 0.01)));
+          }
+          [[-w * 0.42, -0.15], [w * 0.42, -0.15], [-w * 0.42, 0.15], [w * 0.42, 0.15]].forEach(([x, z]) => g.add(mkCyl(0.022, 0.016, 0.12, 8, darkWood, x, 0.06, z)));
+          break;
+        }
 
         // --- 3. KURSI ---
         case 'kursi_belajar':
@@ -920,11 +1018,24 @@
           g.add(mkCyl(0.32, 0.3, 0.34, 20, tint, 0, 0.17, 0, true));
           break;
         }
-        case 'armchair': {
+        case 'beanbag': {
+          const bb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 14), tint);
+          bb.scale.set(1.05, 0.78, 1.02);
+          bb.position.set(0, 0.31, 0);
+          bb.castShadow = true;
+          bb.receiveShadow = true;
+          bb.userData.tintable = true;
+          g.add(bb);
+          break;
+        }
+        case 'armchair':
+        case 'kursi_santai': {
           g.add(mkBox(0.76, 0.3, 0.74, tint, 0, 0.28, 0, true));
-          g.add(mkBox(0.76, 0.5, 0.15, tint, 0, 0.58, -0.3, true));
-          g.add(mkBox(0.14, 0.34, 0.74, tint, -0.34, 0.46, 0, true));
-          g.add(mkBox(0.14, 0.34, 0.74, tint, 0.34, 0.46, 0, true));
+          const back = mkBox(0.76, 0.5, 0.15, tint, 0, 0.58, -0.3, true);
+          if (type === 'kursi_santai') back.rotation.x = -0.18;
+          g.add(back);
+          g.add(mkBox(0.14, 0.34, 0.74, type === 'kursi_santai' ? oak : tint, -0.34, 0.46, 0, type !== 'kursi_santai'));
+          g.add(mkBox(0.14, 0.34, 0.74, type === 'kursi_santai' ? oak : tint, 0.34, 0.46, 0, type !== 'kursi_santai'));
           break;
         }
         case 'sofa_2':
@@ -937,7 +1048,7 @@
           break;
         }
 
-        // --- 4. LEMARI ---
+        // --- 4. LEMARI & RAK ---
         case 'lemari_2p': {
           g.add(mkBox(1.18, 1.96, 0.56, tint, 0, 0.98, 0, true));
           g.add(mkBox(0.025, 1.86, 0.025, darkWood, 0, 0.98, 0.285));
@@ -973,10 +1084,30 @@
           [0.24, 0.5, 0.76, 1.02].forEach(y => g.add(mkBox(0.62, 0.025, 0.03, darkWood, 0, y, 0.23)));
           break;
         }
+        case 'rak_sepatu': {
+          g.add(mkBox(0.95, 0.72, 0.34, tint, 0, 0.36, 0, true));
+          [0.24, 0.48].forEach(y => g.add(mkBox(0.88, 0.03, 0.3, oak, 0, y, 0)));
+          break;
+        }
+        case 'rak_tangga': {
+          [-0.32, 0.32].forEach(x => {
+            const side = mkBox(0.045, 1.72, 0.06, darkWood, x, 0.85, 0);
+            side.rotation.x = 0.1;
+            g.add(side);
+          });
+          [0.24, 0.62, 1.0, 1.38].forEach((y, idx) => {
+            g.add(mkBox(0.68, 0.035, 0.38 - idx * 0.04, tint, 0, y, -idx * 0.02, true));
+          });
+          break;
+        }
         case 'kabinet_gantung':
-        case 'kitchen_atas': {
-          g.add(mkBox(1.25, 0.58, 0.34, tint, 0, 0, 0.17, true));
-          g.add(mkBox(0.02, 0.52, 0.02, darkWood, 0, 0, 0.345));
+        case 'kitchen_atas':
+        case 'rak_bumbu': {
+          const rw = type === 'rak_bumbu' ? 0.92 : 1.25;
+          const rh = type === 'rak_bumbu' ? 0.28 : 0.58;
+          const rd = type === 'rak_bumbu' ? 0.18 : 0.34;
+          g.add(mkBox(rw, rh, rd, tint, 0, 0, rd / 2, true));
+          if (type !== 'rak_bumbu') g.add(mkBox(0.02, rh - 0.06, 0.02, darkWood, 0, 0, rd + 0.005));
           break;
         }
         case 'rak_buku': {
@@ -1019,6 +1150,10 @@
           g.add(mkBox(1.25, 0.72, 0.045, screenMat, 0, 0.44, 0));
           g.add(mkBox(0.38, 0.03, 0.2, tint, 0, 0.015, 0, true));
           g.add(mkBox(0.08, 0.09, 0.06, metal, 0, 0.06, 0));
+          break;
+        }
+        case 'soundbar': {
+          g.add(mkBox(0.88, 0.07, 0.1, tint, 0, 0.035, 0, true));
           break;
         }
         case 'speaker': {
@@ -1072,6 +1207,11 @@
           }
           break;
         }
+        case 'pantry_tinggi': {
+          g.add(mkBox(0.76, 2.02, 0.6, tint, 0, 1.01, 0, true));
+          g.add(mkBox(0.02, 1.9, 0.02, darkWood, 0, 1.01, 0.305));
+          break;
+        }
         case 'kompor_hood': {
           g.add(mkBox(0.8, 0.88, 0.66, tint, 0, 0.44, 0, true));
           g.add(mkBox(0.8, 0.04, 0.66, metal, 0, 0.9, 0));
@@ -1118,6 +1258,14 @@
           g.add(mkBox(1.12, 0.06, 0.06, tint, 0, 2.06, 0.48, true));
           g.add(mkCyl(0.02, 0.02, 1.85, 8, metal, 0, 0.95, -0.4));
           g.add(mkCyl(0.11, 0.11, 0.03, 16, tint, 0, 1.86, -0.22, true));
+          break;
+        }
+        case 'kabin_shower_sudut': {
+          g.add(mkBox(1.05, 0.08, 1.05, ceramic, 0, 0.04, 0));
+          g.add(mkBox(1.05, 2.02, 0.035, glass, 0, 1.05, 0.5));
+          g.add(mkBox(0.035, 2.02, 1.05, glass, 0.5, 1.05, 0));
+          g.add(mkBox(1.08, 0.05, 0.05, tint, 0, 2.06, 0.5, true));
+          g.add(mkBox(0.05, 2.04, 0.05, tint, 0.5, 1.04, 0.5, true));
           break;
         }
         case 'rak_handuk': {
@@ -1204,6 +1352,13 @@
           for (let i = -3; i <= 3; i++) {
             g.add(mkBox(0.2, 2.25, 0.08, mat, i * 0.25, -0.18, 0.08, type !== 'tirai_sheer'));
           }
+          break;
+        }
+        case 'tirai_roman': {
+          g.add(mkBox(1.82, 0.04, 0.05, darkWood, 0, 0.72, 0.05));
+          [0.46, 0.14, -0.18].forEach((y, idx) => {
+            g.add(mkBox(1.74, 0.34 - idx * 0.03, 0.05, tint, 0, y, 0.065, true));
+          });
           break;
         }
 
@@ -1325,6 +1480,15 @@
           g.add(mkBox(2.2, 0.03, 1.5, tint, 0, 0.015, 0, true));
           break;
         }
+        case 'karpet_bulat': {
+          g.add(mkCyl(0.95, 0.95, 0.03, 32, tint, 0, 0.015, 0, true));
+          break;
+        }
+        case 'karpet_garis': {
+          g.add(mkBox(2.3, 0.03, 1.55, tint, 0, 0.015, 0, true));
+          [-0.5, 0, 0.5].forEach(z => g.add(mkBox(2.22, 0.034, 0.08, linen, 0, 0.017, z)));
+          break;
+        }
 
         // --- 10. TANAMAN ---
         case 'monstera': {
@@ -1404,6 +1568,18 @@
           }
           break;
         }
+        case 'pohon_zaitun': {
+          g.add(mkCyl(0.22, 0.16, 0.34, 16, tint, 0, 0.17, 0, true));
+          g.add(mkCyl(0.025, 0.04, 0.68, 8, darkWood, 0, 0.58, 0));
+          [[0, 0.98, 0], [-0.14, 0.88, 0.08], [0.14, 0.92, -0.06]].forEach(([x, y, z]) => {
+            const cr = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), leafLight);
+            cr.scale.set(1.2, 0.85, 1.1);
+            cr.position.set(x, y, z);
+            cr.castShadow = true;
+            g.add(cr);
+          });
+          break;
+        }
         case 'tanaman_gantung': {
           g.add(mkCyl(0.15, 0.1, 0.2, 14, tint, 0, 1.95, 0, true));
           g.add(mkCyl(0.008, 0.008, 0.6, 6, metal, 0, 2.35, 0));
@@ -1430,17 +1606,71 @@
     }
 
     // =========================================================================
-    // 6. AUTOMATIC TABLETOP & WALL SNAPPING
+    // 6. AUTOMATIC TABLETOP, WALL & WINDOW SNAPPING
     // =========================================================================
     function getVisibleFloorMeshes() {
       return floorMeshes.filter(f => !f.parent || f.parent.visible);
+    }
+
+    function getVisibleWallMeshes() {
+      return wallMeshes.filter(w => !w.parent || w.parent.visible);
+    }
+
+    function getVisibleWindowMeshes() {
+      return windowMeshes.filter(w => !w.parent || w.parent.visible);
+    }
+
+    function computeWallSnapFromPoint(info, p, fl, yBase, fw, fd, wallSide = null) {
+      const distBack = Math.abs(p.z + fd / 2);
+      const distLeft = Math.abs(p.x + fw / 2);
+      const side = wallSide || (distBack <= distLeft ? 'back' : 'left');
+      const wy = yBase + (info.wallY || 1.45);
+      if (side === 'back') {
+        return {
+          point: new THREE.Vector3(Math.max(-fw / 2 + 0.55, Math.min(fw / 2 - 0.55, p.x)), wy, -fd / 2 + 0.03),
+          y: wy,
+          rot: 0,
+          floor: fl
+        };
+      }
+      return {
+        point: new THREE.Vector3(-fw / 2 + 0.03, wy, Math.max(-fd / 2 + 0.55, Math.min(fd / 2 - 0.55, p.z))),
+        y: wy,
+        rot: Math.PI / 2,
+        floor: fl
+      };
     }
 
     function getPlacementSurface(type, excludeId = null) {
       const info = CATALOG_MAP[type];
       const cfg = LEVELS[currentLevel - 1];
 
+      if (info && info.windowAttach) {
+        const winHits = raycaster.intersectObjects(getVisibleWindowMeshes(), false);
+        if (winHits.length > 0 && winHits[0].object.userData.winCenter) {
+          const obj = winHits[0].object;
+          const wc = obj.userData.winCenter;
+          return {
+            point: new THREE.Vector3(wc.x, wc.y, wc.z),
+            y: wc.y,
+            rot: 0,
+            floor: obj.userData.floorLevel || 1
+          };
+        }
+      }
+
       if (info && info.wall) {
+        const wallHits = raycaster.intersectObjects(getVisibleWallMeshes(), false);
+        if (wallHits.length > 0) {
+          const hit = wallHits[0];
+          const ud = hit.object.userData;
+          const fl = ud.floorLevel || 1;
+          const fw = ud.w || (fl === 2 ? cfg.w * 0.92 : cfg.w);
+          const fd = ud.d || (fl === 2 ? cfg.d * 0.92 : cfg.d);
+          const yBase = ud.yBase ?? (fl === 2 ? 3.1 : 0);
+          return computeWallSnapFromPoint(info, hit.point, fl, yBase, fw, fd, ud.wallSide);
+        }
+
         const floorHits = raycaster.intersectObjects(getVisibleFloorMeshes(), false);
         if (floorHits.length > 0) {
           const p = floorHits[0].point;
@@ -1448,23 +1678,7 @@
           const fw = fl === 2 ? cfg.w * 0.92 : cfg.w;
           const fd = fl === 2 ? cfg.d * 0.92 : cfg.d;
           const yBase = fl === 2 ? 3.1 : 0;
-          const distBack = Math.abs(p.z + fd / 2);
-          const distLeft = Math.abs(p.x + fw / 2);
-          if (distBack <= distLeft) {
-            return {
-              point: new THREE.Vector3(Math.max(-fw / 2 + 0.55, Math.min(fw / 2 - 0.55, p.x)), yBase + (info.wallY || 1.45), -fd / 2 + 0.03),
-              y: yBase + (info.wallY || 1.45),
-              rot: 0,
-              floor: fl
-            };
-          } else {
-            return {
-              point: new THREE.Vector3(-fw / 2 + 0.03, yBase + (info.wallY || 1.45), Math.max(-fd / 2 + 0.55, Math.min(fd / 2 - 0.55, p.z))),
-              y: yBase + (info.wallY || 1.45),
-              rot: Math.PI / 2,
-              floor: fl
-            };
-          }
+          return computeWallSnapFromPoint(info, p, fl, yBase, fw, fd, null);
         }
       }
 
@@ -1495,7 +1709,7 @@
     }
 
     // =========================================================================
-    // 7. LOCALSTORAGE AUTO-SAVE & LOCKED LEVEL PROGRESSION
+    // 7. LOCALSTORAGE SAVE / EDIT & LOCKED LEVEL PROGRESSION
     // =========================================================================
     function storageKey(lvl) { return `dyh_v6_lvl_${lvl}`; }
     function themeKey(lvl) { return `dyh_v6_theme_${lvl}`; }
@@ -1511,6 +1725,32 @@
       try {
         localStorage.setItem(themeKey(currentLevel), JSON.stringify({ wall: wallColorHex, floor: floorColorHex }));
       } catch { /* ignore */ }
+    }
+
+    function saveAllExplicit() {
+      placedItems.forEach(entry => {
+        entry.data.x = entry.mesh.position.x;
+        entry.data.y = entry.mesh.position.y;
+        entry.data.z = entry.mesh.position.z;
+        entry.data.rot = entry.mesh.rotation.y;
+      });
+      saveLevelData();
+      saveRoomTheme();
+      setEditMode(false, `Dekorasi ${LEVELS[currentLevel - 1].name} disimpan & dikunci.`);
+    }
+
+    function setEditMode(enabled, customToast = null) {
+      isEditMode = enabled;
+      const btn = document.getElementById('btn-edit');
+      btn.classList.toggle('active', isEditMode);
+      if (!isEditMode) {
+        cancelPlacing();
+        deselectItem();
+        closeSurfacePopover();
+        showToast(customToast || 'Dekorasi terkunci — klik Edit untuk menggeser.');
+      } else {
+        showToast(customToast || 'Mode Edit aktif — klik atau seret dekorasi.');
+      }
     }
 
     function loadRoomTheme(lvl) {
@@ -1574,6 +1814,7 @@
         const arr = raw ? JSON.parse(raw) : [];
         if (Array.isArray(arr)) arr.forEach(d => spawnItem(d, false));
       } catch { /* ignore */ }
+      renderCatalogItems();
       updateHUDProgress();
       renderLevelBar();
     }
@@ -1668,7 +1909,7 @@
     function renderCatalogItems() {
       const wrap = document.getElementById('catalog-items');
       wrap.innerHTML = '';
-      CATALOG.filter(it => it.cat === activeCategory).forEach(item => {
+      CATALOG.filter(it => it.cat === activeCategory && (it.minLevel || 1) <= currentLevel).forEach(item => {
         const btn = document.createElement('button');
         btn.className = `btn-min rounded-xl px-3 py-1.5 text-[11px] whitespace-nowrap shrink-0 ${placingType === item.id ? 'active' : ''}`;
         btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full shrink-0 border border-[#2d2a26]/20" style="background:${item.color}"></span><span>${item.name}</span>`;
@@ -1705,6 +1946,7 @@
     }
 
     function startPlacing(type) {
+      if (!isEditMode) setEditMode(true);
       deselectItem();
       closeSurfacePopover();
       placingType = type;
@@ -1722,9 +1964,15 @@
       scene.add(ghostMesh);
       const info = CATALOG_MAP[type];
       const hint = document.getElementById('place-hint');
-      document.getElementById('place-hint-text').textContent = info.wall
-        ? `Arahkan ke dekat dinding untuk menempelkan ${info.name}`
-        : (info.tabletop ? `Letakkan ${info.name} di lantai atau di atas meja` : `Klik lantai untuk meletakkan ${info.name}`);
+      if (info.windowAttach) {
+        document.getElementById('place-hint-text').textContent = `Klik jendela atau dinding untuk memasang ${info.name}`;
+      } else if (info.wall) {
+        document.getElementById('place-hint-text').textContent = `Klik dinding untuk menempelkan ${info.name}`;
+      } else if (info.tabletop) {
+        document.getElementById('place-hint-text').textContent = `Letakkan ${info.name} di lantai atau di atas meja`;
+      } else {
+        document.getElementById('place-hint-text').textContent = `Klik lantai untuk meletakkan ${info.name}`;
+      }
       hint.classList.remove('hidden');
       hint.classList.add('flex');
       renderCatalogItems();
@@ -1743,6 +1991,7 @@
     }
 
     function selectItem(entry) {
+      if (!isEditMode) return;
       closeSurfacePopover();
       selectedEntry = entry;
       selectRing.visible = !CATALOG_MAP[entry.data.type]?.wall;
@@ -1754,6 +2003,7 @@
     }
 
     function openSurfacePopover(kind, screenX, screenY) {
+      if (!isEditMode) return;
       deselectItem();
       const pop = document.getElementById('surface-popover');
       const title = document.getElementById('surface-pop-title');
@@ -1810,14 +2060,14 @@
     }
 
     function rotateSelected() {
-      if (!selectedEntry) return;
+      if (!selectedEntry || !isEditMode) return;
       selectedEntry.data.rot = (selectedEntry.data.rot || 0) + Math.PI / 2;
       selectedEntry.mesh.rotation.y = selectedEntry.data.rot;
       saveLevelData();
     }
 
     function deleteSelected() {
-      if (!selectedEntry) return;
+      if (!selectedEntry || !isEditMode) return;
       itemsGroup.remove(selectedEntry.mesh);
       placedItems = placedItems.filter(p => p.data.id !== selectedEntry.data.id);
       deselectItem();
@@ -1848,6 +2098,7 @@
     renderer.domElement.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       roomDownPos = { x: e.clientX, y: e.clientY };
+      if (!isEditMode) return;
       setNDC(e);
       raycaster.setFromCamera(pointer, camera);
 
@@ -1894,6 +2145,7 @@
     }, { capture: true });
 
     window.addEventListener('pointermove', (e) => {
+      if (!isEditMode) return;
       setNDC(e);
       raycaster.setFromCamera(pointer, camera);
 
@@ -1958,14 +2210,14 @@
     window.addEventListener('pointercancel', endDrag);
 
     renderer.domElement.addEventListener('click', (e) => {
-      if (placingType || isDraggingItem) return;
+      if (!isEditMode || placingType || isDraggingItem) return;
       if (roomDownPos && Math.hypot(e.clientX - roomDownPos.x, e.clientY - roomDownPos.y) >= 5) return;
       setNDC(e);
       raycaster.setFromCamera(pointer, camera);
       const visibleMeshes = placedItems.filter(p => p.mesh.visible).map(p => p.mesh);
       if (raycaster.intersectObjects(visibleMeshes, true).length > 0) return;
 
-      const visibleWalls = wallMeshes.filter(w => !w.parent || w.parent.visible);
+      const visibleWalls = getVisibleWallMeshes();
       if (raycaster.intersectObjects(visibleWalls, false).length > 0) {
         openSurfacePopover('wall', e.clientX, e.clientY);
         return;
@@ -1987,6 +2239,9 @@
       document.getElementById('hud-top').classList.remove('opacity-0');
       document.getElementById('hud-bottom').classList.remove('opacity-0');
     });
+
+    document.getElementById('btn-save').addEventListener('click', saveAllExplicit);
+    document.getElementById('btn-edit').addEventListener('click', () => setEditMode(!isEditMode));
 
     document.getElementById('btn-cancel-place').addEventListener('click', cancelPlacing);
     document.getElementById('pop-rotate').addEventListener('click', rotateSelected);
